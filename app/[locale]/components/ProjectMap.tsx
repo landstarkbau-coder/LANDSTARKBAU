@@ -333,7 +333,7 @@ export function ProjectMap() {
               {t('subtitle')}
             </span>
           </div>
-          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl xl:text-6xl">
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight metal-text sm:text-4xl lg:text-5xl xl:text-6xl">
             {t('title')}
           </h2>
             <div className="w-16 mx-auto h-px bg-line-strong mt-4" />

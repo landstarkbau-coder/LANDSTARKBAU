@@ -59,6 +59,9 @@ html {
   --shadow-color: rgba(0, 0, 0, 0.1);
   --shadow-hover: rgba(0, 0, 0, 0.15);
 
+  /* ✨ NEW: Металік (ТЕМНИЙ хром для світлої теми) */
+  --metal-shadow: rgba(0, 0, 0, 0.35);
+
   /* --- ЗАСТАРІЛІ АЛІАСИ (для зворотної сумісності) --- */
   --bg-primary: var(--surface);
   --bg-secondary: var(--surface-2);
@@ -104,7 +107,11 @@ html {
 
   --shadow-color: rgba(0, 0, 0, 0.4);
   --shadow-hover: rgba(0, 0, 0, 0.6);
+
+  /* ✨ NEW: Металік (СВІТЛИЙ хром для темної теми) */
+  --metal-shadow: rgba(0, 0, 0, 0.6);
 }
+
 /* ================================================================
    РЕЄСТРАЦІЯ ТОКЕНІВ У TAILWIND (v4)
    ----------------------------------------------------------------
@@ -156,6 +163,49 @@ html {
 .text-secondary { color: var(--ink-2); }
 .text-muted { color: var(--ink-muted); }
 .border-theme { border-color: var(--line); }
+
+/* ================================================================
+   ✨ NEW: МЕТАЛІК-ТЕКСТ (дзеркальний хром, як на зразку)
+   ----------------------------------------------------------------
+   Використання:
+     <h1 className="metal-text text-6xl font-bold">Заголовок</h1>
+   ----------------------------------------------------------------
+   Світла тема → темний хром
+   Темна тема  → світлий хром (ідентично зразку)
+   ================================================================ */
+.metal-text {
+   color: var(--ink); /* #111827 */
+}
+
+/* Темна тема → світлий хром (як на зразку) */
+.dark .metal-text {
+  background-image: linear-gradient(
+    to bottom,
+    #f3f4f6 0%,
+    #9ca3af 40%,
+    #4b5563 70%,
+    #6b7280 100%
+  );
+  background-size: 100% 1.1em;   /* висота = line-height (leading-[1.1]) */
+  background-repeat: repeat-y;    /* повтор на кожному рядку */
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+}
+
+/* Fallback для браузерів без background-clip: text */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .metal-text {
+    color: #8a8a8a;
+    -webkit-text-fill-color: currentColor;
+    filter: none;
+  }
+  .dark .metal-text {
+    color: #c8d6cd;
+  }
+}
 
 /* ================================================================
    АНІМАЦІЇ: FADE

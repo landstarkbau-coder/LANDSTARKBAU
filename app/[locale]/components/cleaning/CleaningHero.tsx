@@ -57,7 +57,7 @@ export function CleaningHero() {
             <p className="text-lg tracking-[0.3em] uppercase text-ink-muted">
               {t('subtitle')}
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-ink">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight metal-text">
               {t('title')}
             </h1>
             <div className="w-16 h-px bg-line-strong" />

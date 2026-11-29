@@ -58,7 +58,7 @@ export default function ProjectsClient() {
           <p className="text-xl tracking-[0.3em] uppercase mb-3 text-ink-muted">
             {t('subtitle')}
           </p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-ink">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 metal-text">
             {t('title')}
           </h1>
           <div className="w-16 h-px bg-line-strong mx-auto" />
