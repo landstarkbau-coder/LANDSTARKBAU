@@ -87,7 +87,7 @@ export function Footer() {
             <Link href={`/${locale}`} className="group inline-flex items-center justify-center gap-2">
               <div className="relative">
                 <Image
-                  src="/LS-web.svg"
+                  src="/LS-web.webp"
                   width={200}
                   height={200}
                   alt="LANDSTARKBAU Logo"
