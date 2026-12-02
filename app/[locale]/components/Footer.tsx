@@ -87,11 +87,11 @@ export function Footer() {
             <Link href={`/${locale}`} className="group inline-flex items-center justify-center gap-2">
               <div className="relative">
                 <Image
-                  src="/LogoFooter.png"
-                  width={250}
-                  height={250}
+                  src="/LS-web.svg"
+                  width={200}
+                  height={200}
                   alt="LANDSTARKBAU Logo"
-                  className="w-full h-full object-contain"
+                  className="object-contain"
                 />
               </div>
             </Link>
@@ -159,7 +159,7 @@ export function Footer() {
               ))}
             </ul>
           </div>
-
+      
           {/* КОЛОНКА 3 - Контакти */}
           <div>
             <h3 className="text-sm font-semibold tracking-wider mb-4 text-ink">

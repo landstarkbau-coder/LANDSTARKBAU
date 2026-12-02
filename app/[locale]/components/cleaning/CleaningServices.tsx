@@ -70,10 +70,10 @@ export function CleaningServices() {
               <p className="text-lg tracking-[0.3em] uppercase mb-3 text-ink-muted">
                 {t('subtitle')}
               </p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold metal-text">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold uppercase metal-text">
                 {t('title')}
               </h2>
-              <div className="w-16 h-px bg-line-strong mt-4" />
+              <div className="w-16 mt-4 h-px bg-line-strong mt-4" />
             </div>
 
             <p className="text-base md:text-lg leading-relaxed text-ink-2">

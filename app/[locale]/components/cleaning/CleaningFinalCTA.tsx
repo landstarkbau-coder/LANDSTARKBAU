@@ -47,10 +47,10 @@ export function CleaningFinalCTA() {
             opacity: 0,
           }}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 metal-text">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold uppercase metal-text">
             {t('title')}
           </h2>
-          <div className="w-16 h-px bg-line-strong mx-auto mb-6" />
+          <div className="w-16 mt-4 h-px bg-line-strong mx-auto mb-6" />
           <p className="text-base md:text-lg leading-relaxed mb-10 text-ink-2">
             {t('description')}
           </p>

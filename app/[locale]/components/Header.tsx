@@ -109,7 +109,7 @@ export function Header() {
             >
               <div className="relative w-[300px] h-[63px] max-[390px]:w-[220px] max-[390px]:h-[46px]">
                 <Image
-                  src="/logoheader1.png"
+                  src="/LANDSTARKBAULOGO.svg"
                   alt="LandStarkBau Logo"
                   className="object-contain"
                   fill
