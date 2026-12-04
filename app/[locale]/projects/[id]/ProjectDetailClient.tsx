@@ -6,7 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound, useParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { Loader } from '../../components/Loader' // ← Імпорт лоадера
+import { ProjectDetailSkeleton } from './ProjectDetailSkeleton'
 
 interface Project {
   id: string
@@ -33,29 +33,53 @@ export default function ProjectDetailClient() {
   const t = useTranslations('projects')
   const [project, setProject] = useState<Project | null>(null)
   const [loading, setLoading] = useState(true)
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   useEffect(() => {
+    const controller = new AbortController()
+
     const fetchProject = async () => {
+      setLoading(true)
+
       try {
-        const response = await fetch(`/api/projects/${params.id}?locale=${locale}`)
+        const response = await fetch(
+          `/api/projects/${params.id}?locale=${locale}`,
+          { signal: controller.signal }
+        )
+
         if (!response.ok) {
           notFound()
+          return
         }
+
         const data = await response.json()
+
+        if (controller.signal.aborted) return
+
         setProject(data)
       } catch (error) {
+        if (controller.signal.aborted) return
+        // notFound() кидає спеціальну помилку — не логуємо її
+        if (error instanceof Error && error.message.includes('NEXT_NOT_FOUND')) {
+          return
+        }
         console.error('Error fetching project:', error)
         notFound()
       } finally {
-        setLoading(false)
+        if (!controller.signal.aborted) {
+          setLoading(false)
+          setHasLoadedOnce(true)
+        }
       }
     }
 
     if (params.id) {
       fetchProject()
     }
+
+    return () => controller.abort()
   }, [params.id, locale])
 
   const openLightbox = (index: number) => {
@@ -92,9 +116,9 @@ export default function ProjectDetailClient() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isLightboxOpen, project])
 
-  // Використовуємо преміальний лоадер
-  if (loading) {
-    return <Loader />
+  // Skeleton лише при першому завантаженні
+  if (!hasLoadedOnce) {
+    return <ProjectDetailSkeleton />
   }
 
   if (!project) {

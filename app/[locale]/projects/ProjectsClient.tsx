@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { Loader } from '../components/Loader'
+import { ProjectsSkeleton } from './ProjectsSkeleton'
 
 interface Project {
   id: string
@@ -24,28 +24,50 @@ interface Project {
 export default function ProjectsClient() {
   const [projects, setProjects] = useState<Project[]>([])
   const [loading, setLoading] = useState(true)
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false)
   const locale = useLocale()
   const t = useTranslations('projects')
 
   useEffect(() => {
+    let isCancelled = false
+
     const fetchProjects = async () => {
+      setLoading(true)
+
       try {
         const response = await fetch(`/api/projects?locale=${locale}`)
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch projects')
+        }
+
         const data = await response.json()
-        setProjects(data)
+
+        if (isCancelled) return
+
+        setProjects(Array.isArray(data) ? data : [])
       } catch (error) {
+        if (isCancelled) return
         console.error('Error fetching projects:', error)
+        setProjects([])
       } finally {
-        setLoading(false)
+        if (!isCancelled) {
+          setLoading(false)
+          setHasLoadedOnce(true)
+        }
       }
     }
 
     fetchProjects()
+
+    return () => {
+      isCancelled = true
+    }
   }, [locale])
 
-  // Показуємо лоадер лише при першому завантаженні (коли ще немає даних)
-  if (loading && projects.length === 0) {
-    return <Loader />
+  // Skeleton лише при першому завантаженні
+  if (!hasLoadedOnce) {
+    return <ProjectsSkeleton />
   }
 
   return (

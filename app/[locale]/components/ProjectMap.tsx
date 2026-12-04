@@ -20,14 +20,13 @@ import {
   X,
   Building2,
   Map,
-  ChevronRight,
-  Loader2,
   AlertCircle,
   Compass,
 } from 'lucide-react'
 
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
+import { ProjectMapSkeleton } from './ProjectMapSkeleton'
 
 // --------------------------------------------------
 // CONFIGURATION
@@ -108,6 +107,7 @@ export function ProjectMap() {
   const [hoveredCity, setHoveredCity] = useState<string | null>(null)
   const [hoveredRegion, setHoveredRegion] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false)
   const [error, setError] = useState(false)
 
   // Відстежуємо ширину вікна для динамічного scale
@@ -160,6 +160,7 @@ export function ProjectMap() {
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false)
+          setHasLoadedOnce(true)
         }
       }
     }
@@ -228,24 +229,20 @@ export function ProjectMap() {
   }, [cities, selectedCity])
 
   // ------------------------------------------------
-  // LOADING STATE
+  // DYNAMIC SCALE CALCULATION
   // ------------------------------------------------
 
-  if (loading) {
-    return (
-      <section className="w-full py-24 bg-surface">
-        <div className="container mx-auto px-4">
-          <div className="flex min-h-[420px] flex-col items-center justify-center gap-5">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-surface-card shadow-sm">
-              <Loader2 className="h-7 w-7 animate-spin text-brand" />
-            </div>
-            <p className="text-sm font-medium tracking-wide text-ink-muted">
-              {t('loading')}
-            </p>
-          </div>
-        </div>
-      </section>
-    )
+  const dynamicScale =
+    windowWidth < 640 ? 3800
+    : windowWidth < 1024 ? 2600
+    : 2000
+
+  // ------------------------------------------------
+  // LOADING STATE — skeleton лише при першому завантаженні
+  // ------------------------------------------------
+
+  if (!hasLoadedOnce) {
+    return <ProjectMapSkeleton />
   }
 
   // ------------------------------------------------
@@ -301,15 +298,6 @@ export function ProjectMap() {
   }
 
   // ------------------------------------------------
-  // DYNAMIC SCALE CALCULATION
-  // ------------------------------------------------
-
-  const dynamicScale =
-    windowWidth < 640 ? 3800
-    : windowWidth < 1024 ? 2600
-    : 2000
-
-  // ------------------------------------------------
   // RENDER
   // ------------------------------------------------
 
@@ -324,8 +312,8 @@ export function ProjectMap() {
         <div className="absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-brand/[0.025] blur-[100px]" />
       </div>
 
-      <div className="relative mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-10 xl:px-12">
-        
+      <div className="relative container mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24">
+
         {/* HEADER */}
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16 lg:mb-20">
           <div className="mb-5 inline-flex items-center gap-3">
@@ -336,7 +324,7 @@ export function ProjectMap() {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold uppercase metal-text">
             {t('title')}
           </h2>
-            <div className="w-16 mx-auto h-px bg-line-strong mt-4" />
+          <div className="w-16 mx-auto h-px bg-line-strong mt-4" />
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-ink-muted sm:text-base sm:leading-8">
             {t('description')}
           </p>
@@ -344,10 +332,10 @@ export function ProjectMap() {
 
         {/* MAIN EXPLORER */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6 xl:gap-8">
-          
+
           {/* MAP */}
           <div className="relative min-w-0 overflow-hidden rounded-[24px] border border-line bg-surface-card shadow-[0_15px_60px_rgba(0,0,0,0.045)] sm:rounded-[32px] lg:col-span-8">
-            
+
             {/* Map header */}
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-5 sm:px-8 sm:py-6">
               <div className="flex items-center gap-3">
@@ -409,23 +397,23 @@ export function ProjectMap() {
                         const isHovered = hoveredRegion === regionName
 
                         return (
-                       <Geography
-  key={geo.rsmKey}
-  geography={geo}
-  onMouseEnter={() => setHoveredRegion(regionName)}
-  onMouseLeave={() => setHoveredRegion(null)}
-  fill={
-    isHovered
-      ? 'var(--surface-card-hover)'
-      : 'var(--surface-2)'
-  }
-  stroke="var(--line-strong)"
-  strokeWidth={1.1}
-  style={{
-    outline: 'none',
-    transition: 'all 250ms ease',
-  }}
-/>
+                          <Geography
+                            key={geo.rsmKey}
+                            geography={geo}
+                            onMouseEnter={() => setHoveredRegion(regionName)}
+                            onMouseLeave={() => setHoveredRegion(null)}
+                            fill={
+                              isHovered
+                                ? 'var(--surface-card-hover)'
+                                : 'var(--surface-2)'
+                            }
+                            stroke="var(--line-strong)"
+                            strokeWidth={1.1}
+                            style={{
+                              outline: 'none',
+                              transition: 'all 250ms ease',
+                            }}
+                          />
                         )
                       })
                     }
@@ -533,7 +521,7 @@ export function ProjectMap() {
 
           {/* PROJECT SIDEBAR — прихований до lg, на мобільному працює bottom sheet */}
           <aside className="hidden min-w-0 flex-col overflow-hidden rounded-[24px] border border-line bg-surface-card shadow-[0_15px_60px_rgba(0,0,0,0.045)] sm:rounded-[32px] lg:col-span-4 lg:flex">
-            
+
             {/* Sidebar header */}
             <div className="border-b border-line px-5 py-5 sm:px-7 sm:py-6">
               <div className="flex items-center justify-between">

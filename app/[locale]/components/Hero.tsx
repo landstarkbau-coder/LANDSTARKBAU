@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { Loader } from './Loader'
+import { HeroSkeleton } from './HeroSkeleton'
 
 interface Project {
   id: string
@@ -22,24 +22,42 @@ export function Hero() {
   const [activeIndex, setActiveIndex] = useState<number>(0)
   const [projects, setProjects] = useState<Project[]>([])
   const [loading, setLoading] = useState(true)
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false)
   const locale = useLocale()
   const t = useTranslations('hero')
 
   // Отримання проектів з API
   useEffect(() => {
+    let isCancelled = false
+
     const fetchProjects = async () => {
+      setLoading(true)
+
       try {
         const response = await fetch(`/api/projects?locale=${locale}`)
         const data = await response.json()
-        setProjects(data)
+
+        if (isCancelled) return
+
+        setProjects(Array.isArray(data) ? data : [])
+        setActiveIndex(0)
       } catch (error) {
+        if (isCancelled) return
         console.error('Error fetching projects:', error)
+        setProjects([])
       } finally {
-        setLoading(false)
+        if (!isCancelled) {
+          setLoading(false)
+          setHasLoadedOnce(true)
+        }
       }
     }
 
     fetchProjects()
+
+    return () => {
+      isCancelled = true
+    }
   }, [locale])
 
   // Автоматичне перемикання
@@ -51,11 +69,12 @@ export function Hero() {
     return () => clearInterval(interval)
   }, [projects.length])
 
-  // Показуємо лоадер лише при першому завантаженні (коли ще немає даних)
-  if (loading && projects.length === 0) {
-    return <Loader />
+  // ✅ Skeleton лише при першому завантаженні
+  if (!hasLoadedOnce) {
+    return <HeroSkeleton />
   }
 
+  // Порожній стан
   if (projects.length === 0) {
     return (
       <div className="relative w-full min-h-screen bg-surface flex items-center justify-center">
@@ -66,20 +85,22 @@ export function Hero() {
     )
   }
 
-  const activeProject = projects[activeIndex]
+  // Захист від виходу activeIndex за межі масиву
+  const safeActiveIndex = activeIndex < projects.length ? activeIndex : 0
+  const activeProject = projects[safeActiveIndex]
 
   const getItemPosition = (index: number) => {
-    let offset = index - activeIndex
+    let offset = index - safeActiveIndex
     if (offset > projects.length / 2) offset -= projects.length
     if (offset < -projects.length / 2) offset += projects.length
     return offset
   }
 
   const getMobilePosition = (index: number) => {
-    if (index === activeIndex) return 0
-    let position = index < activeIndex
-      ? projects.length - activeIndex + index
-      : index - activeIndex
+    if (index === safeActiveIndex) return 0
+    let position = index < safeActiveIndex
+      ? projects.length - safeActiveIndex + index
+      : index - safeActiveIndex
     return position
   }
 
@@ -132,8 +153,8 @@ export function Hero() {
               {activeProject.location}
             </p>
             <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-7xl font-bold leading-[1.1] tracking-tight break-words drop-shadow-lg bg-gradient-to-b from-gray-100 via-gray-400 to-gray-600 bg-clip-text text-transparent">
-  {activeProject.name}
-</h1>
+              {activeProject.name}
+            </h1>
             <p className="text-white/90 text-sm sm:text-base md:text-lg lg:text-xl mt-3 sm:mt-4 md:mt-5 lg:mt-6 max-w-full lg:max-w-lg leading-relaxed drop-shadow">
               {activeProject.description}
             </p>
@@ -246,7 +267,7 @@ export function Hero() {
                 <div className="relative w-full">
                   {projects.map((project, idx) => {
                     const position = getMobilePosition(idx)
-                    const isActive = idx === activeIndex
+                    const isActive = idx === safeActiveIndex
 
                     let translateY = 0
                     let opacity = 1

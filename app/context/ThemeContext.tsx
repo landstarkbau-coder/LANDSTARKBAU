@@ -15,25 +15,40 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>('dark')
+  const [mounted, setMounted] = useState(false)
 
-  // Завантажуємо тему з localStorage при старті
+  // Крок 1: при монтуванні — читаємо поточний стан з <html>
+  // (inline-скрипт у layout.tsx вже встановив .dark або .light)
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as Theme | null
-    if (savedTheme) {
-      setTheme(savedTheme)
-    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-      setTheme('light')
-    }
+    const root = document.documentElement
+    const isLight = root.classList.contains('light')
+    setTheme(isLight ? 'light' : 'dark')
+    setMounted(true)
   }, [])
 
-  // Зберігаємо тему в localStorage та оновлюємо клас на html
+  // Крок 2: при зміні theme — оновлюємо класи на <html> і localStorage
   useEffect(() => {
-    localStorage.setItem('theme', theme)
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-  }, [theme])
+    if (!mounted) return
+
+    const root = document.documentElement
+
+    if (theme === 'light') {
+      root.classList.add('light')
+      root.classList.remove('dark')
+    } else {
+      root.classList.add('dark')
+      root.classList.remove('light')
+    }
+
+    try {
+      localStorage.setItem('theme', theme)
+    } catch (e) {
+      // ignore
+    }
+  }, [theme, mounted])
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark')
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
   }
 
   return (

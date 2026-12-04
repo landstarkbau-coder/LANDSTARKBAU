@@ -18,8 +18,40 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="de" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="de" className="dark" suppressHydrationWarning>
+      <head>
+        {/* 
+          Anti-FOUC скрипт: виконується ДО першого рендеру.
+          Встановлює правильну тему на <html> ще до того,
+          як браузер покаже хоч піксель.
+          
+          За замовчуванням — темна тема (клас dark уже стоїть на <html>).
+          Якщо користувач обрав світлу — скрипт перемикає на light.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var stored = localStorage.getItem('theme');
+                  if (stored === 'light') {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.classList.add('light');
+                  } else {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                  }
+                } catch (e) {
+                  // localStorage недоступний — залишаємо темну (default)
+                }
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         {children}
       </body>
     </html>

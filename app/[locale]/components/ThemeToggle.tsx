@@ -11,9 +11,12 @@ export function ThemeToggle() {
     <button
       onClick={toggleTheme}
       className="p-2 rounded-lg border border-line-strong hover:border-ink text-ink-2 hover:text-ink bg-surface-card/10 backdrop-blur-sm transition-all duration-300"
-      aria-label="Toggle theme"
+      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-pressed={isDark}
+      title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
     >
       {isDark ? (
+        // ☀️ Сонце — клік перемкне на світлу тему
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
@@ -23,6 +26,7 @@ export function ThemeToggle() {
           />
         </svg>
       ) : (
+        // 🌙 Місяць — клік перемкне на темну тему
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"

@@ -8,61 +8,72 @@
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+/* ================================================================
+   БАЗОВИЙ ФОН НА html/body (прибирає білий flash)
+   ----------------------------------------------------------------
+   ВАЖЛИВО: ці правила мають бути ДО токенів, щоб браузер
+   застосував їх якомога раніше.
+   ================================================================ */
 html {
   scroll-behavior: smooth;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink);
 }
 
 /* ================================================================
    СЕМАНТИЧНІ КОЛЬОРИ (єдине джерело правди)
    ----------------------------------------------------------------
-   Змінюйте значення тут — і весь сайт оновиться.
-   Імена токенів описують РОЛЬ, а не конкретний колір.
+   Темна тема — ЗА ЗАМОВЧУВАННЯМ (:root).
+   Світла — через .light або [data-theme="light"].
    ================================================================ */
 
-/* --- СВІТЛА ТЕМА (за замовчуванням) --- */
+/* --- ТЕМНА ТЕМА (за замовчуванням) --- */
 :root {
-  /* Поверхні (фони) */
-  --surface: #ffffff;              /* основний фон сторінки */
-  --surface-2: #f3f4f6;            /* другорядний фон (секції) */
-  --surface-card: #ffffff;         /* фон карток */
-  --surface-card-hover: #f9fafb;   /* фон карток при hover */
-  --surface-input: #f9fafb;        /* фон input/textarea/select */
-  --surface-overlay: #ffffff;      /* фон мобільного меню / оверлеїв */
+  /* Поверхні */
+  --surface: #0a1610;
+  --surface-2: #102019;
+  --surface-card: #172b1f;
+  --surface-card-hover: #1e3628;
+  --surface-input: #1a2e22;
+  --surface-overlay: #0a1610;
 
   /* Header */
   --bg-header: transparent;
-  --bg-header-scrolled: rgba(255, 255, 255, 0.9);
+  --bg-header-scrolled: rgba(10, 22, 16, 0.9);
 
-  /* Текст (ink) */
-  --ink: #111827;                  /* основний текст */
-  --ink-2: #4b5563;                /* другорядний текст */
-  --ink-muted: #9ca3af;            /* приглушений текст / placeholder */
-  --ink-inverse: #ffffff;          /* текст на темному фоні */
-  --ink-on-brand: #ffffff;         /* текст на брендовому фоні */
+  /* Текст */
+  --ink: #ffffff;
+  --ink-2: #c8d6cd;
+  --ink-muted: #5a7062;
+  --ink-inverse: #0a1610;
+  --ink-on-brand: #0a1610;
 
-  /* Лінії / бордери */
-  --line: #e5e7eb;
-  --line-subtle: rgba(0, 0, 0, 0.1);
-  --line-strong: rgba(0, 0, 0, 0.25);
+  /* Лінії */
+  --line: #1e3628;
+  --line-subtle: rgba(200, 214, 205, 0.08);
+  --line-strong: rgba(200, 214, 205, 0.25);
 
-  /* Бренд / акценти */
-  --brand: #111827;
-  --brand-hover: #374151;
-  --brand-muted: rgba(17, 24, 39, 0.4);
+  /* Бренд */
+  --brand: #ffffff;
+  --brand-hover: #d6e3db;
+  --brand-muted: rgba(200, 214, 205, 0.4);
 
   /* Статуси */
-  --success: #22c55e;
-  --error: #ef4444;
-  --warning: #f59e0b;
+  --success: #4ade80;
+  --error: #f87171;
+  --warning: #fbbf24;
 
   /* Тіні */
-  --shadow-color: rgba(0, 0, 0, 0.1);
-  --shadow-hover: rgba(0, 0, 0, 0.15);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --shadow-hover: rgba(0, 0, 0, 0.6);
+  --metal-shadow: rgba(0, 0, 0, 0.6);
 
-  /* ✨ NEW: Металік (ТЕМНИЙ хром для світлої теми) */
-  --metal-shadow: rgba(0, 0, 0, 0.35);
-
-  /* --- ЗАСТАРІЛІ АЛІАСИ (для зворотної сумісності) --- */
+  /* Застарілі аліаси */
   --bg-primary: var(--surface);
   --bg-secondary: var(--surface-2);
   --bg-card: var(--surface-card);
@@ -74,55 +85,54 @@ html {
   --border-color: var(--line);
 }
 
-/* --- ТЕМНА ТЕМА (темно-зелена, темніша) --- */
-.dark {
-  /* Поверхні — темні зелені відтінки */
-  --surface: #0a1610;              /* майже чорний із зеленим — основний фон */
-  --surface-2: #102019;            /* трохи світліший — секції */
-  --surface-card: #172b1f;         /* ще світліший — картки */
-  --surface-card-hover: #1e3628;   /* hover карток */
-  --surface-input: #1a2e22;        /* input */
-  --surface-overlay: #0a1610;      /* мобільне меню */
+/* --- СВІТЛА ТЕМА (опційно, через .light або [data-theme="light"]) --- */
+.light,
+[data-theme="light"] {
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --surface-card: #ffffff;
+  --surface-card-hover: #f9fafb;
+  --surface-input: #f9fafb;
+  --surface-overlay: #ffffff;
 
   --bg-header: transparent;
-  --bg-header-scrolled: rgba(10, 22, 16, 0.9);
+  --bg-header-scrolled: rgba(255, 255, 255, 0.9);
 
-  --ink: #ffffff;
-  --ink-2: #c8d6cd;                /* трохи зеленуватий другорядний текст */
-  --ink-muted: #5a7062;            /* приглушений, зеленуватий */
-  --ink-inverse: #0a1610;
-  --ink-on-brand: #0a1610;         /* текст на білому бренді */
+  --ink: #111827;
+  --ink-2: #4b5563;
+  --ink-muted: #9ca3af;
+  --ink-inverse: #ffffff;
+  --ink-on-brand: #ffffff;
 
-  --line: #1e3628;                 /* зелений бордер */
-  --line-subtle: rgba(200, 214, 205, 0.08);
-  --line-strong: rgba(200, 214, 205, 0.25);
+  --line: #e5e7eb;
+  --line-subtle: rgba(0, 0, 0, 0.1);
+  --line-strong: rgba(0, 0, 0, 0.25);
 
-  --brand: #ffffff;
-  --brand-hover: #d6e3db;
-  --brand-muted: rgba(200, 214, 205, 0.4);
+  --brand: #111827;
+  --brand-hover: #374151;
+  --brand-muted: rgba(17, 24, 39, 0.4);
 
-  --success: #4ade80;
-  --error: #f87171;
-  --warning: #fbbf24;
+  --success: #22c55e;
+  --error: #ef4444;
+  --warning: #f59e0b;
 
-  --shadow-color: rgba(0, 0, 0, 0.4);
-  --shadow-hover: rgba(0, 0, 0, 0.6);
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.15);
+  --metal-shadow: rgba(0, 0, 0, 0.35);
 
-  /* ✨ NEW: Металік (СВІТЛИЙ хром для темної теми) */
-  --metal-shadow: rgba(0, 0, 0, 0.6);
+  --bg-primary: var(--surface);
+  --bg-secondary: var(--surface-2);
+  --bg-card: var(--surface-card);
+  --bg-card-hover: var(--surface-card-hover);
+  --bg-input: var(--surface-input);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-muted);
+  --border-color: var(--line);
 }
 
 /* ================================================================
    РЕЄСТРАЦІЯ ТОКЕНІВ У TAILWIND (v4)
-   ----------------------------------------------------------------
-   Доступні утиліти:
-     bg-surface, bg-surface-2, bg-surface-card, bg-surface-card-hover,
-     bg-surface-input, bg-surface-overlay
-     text-ink, text-ink-2, text-ink-muted, text-ink-inverse, text-ink-on-brand
-     border-line, border-line-subtle, border-line-strong
-     bg-brand, bg-brand-hover, bg-brand-muted
-     text-brand, text-brand-hover, text-brand-muted
-     text-success, bg-success, text-error, bg-error, text-warning, bg-warning
    ================================================================ */
 @theme inline {
   --color-surface: var(--surface);
@@ -152,7 +162,7 @@ html {
 }
 
 /* ================================================================
-   ЗАСТАРІЛІ ГЛОБАЛЬНІ КЛАСИ (для зворотної сумісності)
+   ЗАСТАРІЛІ ГЛОБАЛЬНІ КЛАСИ
    ================================================================ */
 .bg-primary { background-color: var(--surface); }
 .bg-secondary { background-color: var(--surface-2); }
@@ -165,29 +175,24 @@ html {
 .border-theme { border-color: var(--line); }
 
 /* ================================================================
-   ✨ NEW: МЕТАЛІК-ТЕКСТ (дзеркальний хром, як на зразку)
-   ----------------------------------------------------------------
-   Використання:
-     <h1 className="metal-text text-6xl font-bold">Заголовок</h1>
-   ----------------------------------------------------------------
-   Світла тема → темний хром
-   Темна тема  → світлий хром (ідентично зразку)
+   МЕТАЛІК-ТЕКСТ
    ================================================================ */
 .metal-text {
-   color: var(--ink); /* #111827 */
+  color: var(--ink);
 }
 
-/* Темна тема → світлий хром (як на зразку) */
-.dark .metal-text {
+.light .metal-text,
+[data-theme="light"] .metal-text {
+  /* Світла тема → темний хром */
   background-image: linear-gradient(
     to bottom,
-    #f3f4f6 0%,
-    #9ca3af 40%,
-    #4b5563 70%,
+    #111827 0%,
+    #4b5563 40%,
+    #9ca3af 70%,
     #6b7280 100%
   );
-  background-size: 100% 1.1em;   /* висота = line-height (leading-[1.1]) */
-  background-repeat: repeat-y;    /* повтор на кожному рядку */
+  background-size: 100% 1.1em;
+  background-repeat: repeat-y;
   -webkit-background-clip: text;
           background-clip: text;
   color: transparent;
@@ -195,15 +200,33 @@ html {
   filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
 }
 
-/* Fallback для браузерів без background-clip: text */
+/* Темна тема → світлий хром (за замовчуванням) */
+:root .metal-text {
+  background-image: linear-gradient(
+    to bottom,
+    #f3f4f6 0%,
+    #9ca3af 40%,
+    #4b5563 70%,
+    #6b7280 100%
+  );
+  background-size: 100% 1.1em;
+  background-repeat: repeat-y;
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+}
+
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
   .metal-text {
-    color: #8a8a8a;
+    color: #c8d6cd;
     -webkit-text-fill-color: currentColor;
     filter: none;
   }
-  .dark .metal-text {
-    color: #c8d6cd;
+  .light .metal-text,
+  [data-theme="light"] .metal-text {
+    color: #8a8a8a;
   }
 }
 

@@ -2,8 +2,6 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import { Suspense } from "react";
-import Loading from "../loading";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { ScrollToHash } from "./components/ScrollToHash";
@@ -44,7 +42,7 @@ function JsonLd({ locale }: { locale: string }) {
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.7565,
-      "longitude": 7.0785 
+      "longitude": 7.0785
     },
     "areaServed": {
       "@type": "City",
@@ -64,11 +62,11 @@ function JsonLd({ locale }: { locale: string }) {
   );
 }
 
-// --- ГЕНЕРАЦІЯ МЕТАДАНИХ (ВАШ ОРИГІНАЛЬНИЙ КОД) ---
-export async function generateMetadata({ 
-  params 
-}: { 
-  params: Promise<{ locale: string }> 
+// --- ГЕНЕРАЦІЯ МЕТАДАНИХ ---
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params;
 
@@ -114,7 +112,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "/og-image.png", 
+          url: "/og-image.png",
           width: 1200,
           height: 630,
           alt: "LANDSTARKBAU - Garten- und Landschaftsbau in Bonn",
@@ -145,7 +143,7 @@ export async function generateMetadata({
   };
 }
 
-// --- ГОЛОВНИЙ ЛЕЙАУТ (БЕЗ <html>/<body>) ---
+// --- ГОЛОВНИЙ ЛЕЙАУТ ---
 export default async function LocaleLayout({
   children,
   params,
@@ -166,11 +164,9 @@ export default async function LocaleLayout({
         <CookieConsent />
         <NextIntlClientProvider messages={messages}>
           <Header />
-            <Suspense fallback={<Loading />}>
           <main className="min-h-screen transition-colors duration-300">
             {children}
           </main>
-          </Suspense>
           <Footer />
 
           <ScrollToHash />
