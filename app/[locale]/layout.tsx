@@ -30,7 +30,7 @@ function JsonLd({ locale }: { locale: string }) {
     "telephone": "+491601101030",
     "email": "landstarkbau@gmail.com",
     "priceRange": "$$",
-    "image": "https://landstarkbau.de/og-image.png",
+    "image": "https://landstarkbau.de/og-image.jpg",
     "logo": "https://landstarkbau.de/logoheader1.png",
     "address": {
       "@type": "PostalAddress",
