@@ -40,8 +40,7 @@ export function AboutSection() {
     '/brandbook1.jpg',
     '/brandbook2.jpg',
     '/brandbook3.jpg',
-    '/brandbook4.jpg',
-    '/brandbook5.jpg',
+    '/og-image.jpg',
   ]
 
   return (
@@ -114,7 +113,7 @@ export function AboutSection() {
                 <div className="relative">
                   <div className="relative h-80 md:h-96 rounded-2xl overflow-hidden shadow-2xl">
                     <Image
-                      src="/ourTeam.png"
+                      src="/ourTeam.jpg"
                       alt="LANDSTARKBAU Team"
                       fill
                       className="object-cover"

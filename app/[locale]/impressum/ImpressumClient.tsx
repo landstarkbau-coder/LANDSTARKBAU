@@ -10,45 +10,23 @@ export default function ImpressumClient() {
   const content = {
     de: {
       title: 'Impressum',
-      subtitle: 'Angaben gemäß § 5 TMG',
+      subtitle: 'Angaben gemäß § 5 DDG',
       company: 'LANDSTARKBAU',
-      address: "Kölnstraße 502, 53117 Bonn",
+      owner: 'Inhaber: Viacheslav Chaikovskyi',
+      address: 'Kölnstraße 502',
+      city: '53117 Bonn',
+      country: 'Deutschland',
+      contactHeading: 'Kontakt:',
+      phoneLabel: 'Telefon:',
       phone: '(+49) 160 110 10 30',
+      emailLabel: 'E-Mail:',
       email: 'landstarkbau@gmail.com',
-      ceo: 'Geschäftsführer: Viacheslav Chaikovskyi',
-      disclaimer: 'Haftungsausschluss',
-      disclaimerText: 'Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.',
-      copyright: 'Urheberrecht',
-      copyrightText: 'Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.',
+      note: 'Hinweis: Da es sich um ein Einzelunternehmen / Gewerbe handelt, entfällt die Angabe einer Handelsregisternummer. (Falls vorhanden, hier Steuernummer oder USt-IdNr. ergänzen.)',
+      responsibleHeading: 'Verantwortlicher für die Datenverarbeitung',
+      responsibleText: 'Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) und sonstiger nationaler Datenschutzgesetze der Mitgliedstaaten sowie sonstiger datenschutzrechtlicher Bestimmungen ist:',
+      supervisoryHeading: 'Zuständige Aufsichtsbehörde',
+      supervisoryText: 'Die für uns zuständige Aufsichtsbehörde ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.',
       back: 'Zurück zur Startseite'
-    },
-    en: {
-      title: 'Imprint',
-      subtitle: 'Information according to § 5 TMG',
-      company: 'LANDSTARKBAU',
-      address: "Kölnstraße 502, 53117 Bonn",
-      phone: '(+49) 160 110 10 30',
-      email: 'landstarkbau@gmail.com',
-      ceo: 'Managing Director: Viacheslav Chaikovskyi',
-      disclaimer: 'Disclaimer',
-      disclaimerText: 'The contents of this website have been created with the greatest possible care. However, we cannot guarantee the accuracy, completeness and timeliness of the content.',
-      copyright: 'Copyright',
-      copyrightText: 'The content and works on these pages created by the site operators are subject to German copyright law. Duplication, processing, distribution and any form of exploitation outside the limits of copyright require the written consent of the respective author or creator.',
-      back: 'Back to home'
-    },
-    ua: {
-      title: 'Імпресум',
-      subtitle: 'Інформація згідно з § 5 TMG',
-      company: 'LANDSTARKBAU',
-      address: "Kölnstraße 502, 53117 Bonn",
-      phone: '(+49) 160 110 10 30',
-      email: 'landstarkbau@gmail.com',
-      ceo: 'Керуючий директор: Viacheslav Chaikovskyi ',
-      disclaimer: 'Відмова від відповідальності',
-      disclaimerText: 'Зміст цього веб-сайту створено з максимальною ретельністю. Однак ми не можемо гарантувати точність, повноту та актуальність інформації.',
-      copyright: 'Авторське право',
-      copyrightText: 'Контент та роботи на цих сторінках, створені операторами сайту, підлягають дії німецького законодавства про авторське право. Копіювання, обробка, розповсюдження та будь-яка форма використання за межами авторського права вимагають письмової згоди відповідного автора або творця.',
-      back: 'На головну'
     }
   }
 
@@ -78,29 +56,52 @@ export default function ImpressumClient() {
         <div className="max-w-4xl backdrop-blur-sm rounded-2xl p-8 md:p-10 border border-line bg-surface-card">
           <div className="space-y-6">
 
+            {/* Anbieter / Impressumsangaben */}
             <div>
               <h2 className="text-xl font-bold mb-2 text-ink">{t.company}</h2>
+              <p className="text-ink-2">{t.owner}</p>
               <p className="text-ink-2">{t.address}</p>
-              <p className="text-ink-2">{t.phone}</p>
-              <p className="text-ink-2">{t.email}</p>
+              <p className="text-ink-2">{t.city}</p>
+              <p className="text-ink-2">{t.country}</p>
             </div>
 
+            {/* Kontakt */}
             <div className="pt-4 border-t border-line">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="md:col-span-2">
-                  <p className="text-sm text-ink-muted">{t.ceo}</p>
-                </div>
-              </div>
+              <h3 className="text-lg font-semibold mb-2 text-ink">{t.contactHeading}</h3>
+              <p className="text-ink-2">
+                {t.phoneLabel} {t.phone}
+              </p>
+              <p className="text-ink-2">
+                {t.emailLabel} {t.email}
+              </p>
             </div>
 
+            {/* Hinweis Handelsregister / Steuernummer */}
             <div className="pt-4 border-t border-line">
-              <h3 className="text-lg font-semibold mb-2 text-ink">{t.disclaimer}</h3>
-              <p className="text-sm leading-relaxed text-ink-2">{t.disclaimerText}</p>
+              <p className="text-sm leading-relaxed text-ink-2">{t.note}</p>
             </div>
 
+            {/* Verantwortlicher für die Datenverarbeitung */}
             <div className="pt-4 border-t border-line">
-              <h3 className="text-lg font-semibold mb-2 text-ink">{t.copyright}</h3>
-              <p className="text-sm leading-relaxed text-ink-2">{t.copyrightText}</p>
+              <h3 className="text-lg font-semibold mb-2 text-ink">{t.responsibleHeading}</h3>
+              <p className="text-sm leading-relaxed text-ink-2 mb-3">{t.responsibleText}</p>
+              <p className="text-ink-2">{t.company}</p>
+              <p className="text-ink-2">{t.owner}</p>
+              <p className="text-ink-2">{t.address}</p>
+              <p className="text-ink-2">{t.city}</p>
+              <p className="text-ink-2">{t.country}</p>
+              <p className="text-ink-2">
+                {t.phoneLabel} {t.phone}
+              </p>
+              <p className="text-ink-2">
+                {t.emailLabel} {t.email}
+              </p>
+            </div>
+
+            {/* Aufsichtsbehörde */}
+            <div className="pt-4 border-t border-line">
+              <h3 className="text-lg font-semibold mb-2 text-ink">{t.supervisoryHeading}</h3>
+              <p className="text-sm leading-relaxed text-ink-2">{t.supervisoryText}</p>
             </div>
 
           </div>

@@ -118,7 +118,7 @@ export function CleaningHero() {
             <div className="relative">
               <div className="relative h-80 md:h-96 lg:h-[550px] rounded-2xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/cleaningMain.png"
+                  src="/cleaningMain.jpg"
                   alt="Cleaning Service"
                   fill
                   priority

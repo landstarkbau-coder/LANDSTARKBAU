@@ -52,7 +52,7 @@ export function CleaningServices() {
             <div className="relative">
               <div className="relative h-80 md:h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/cleaning.png"
+                  src="/cleaning.jpg"
                   alt="Cleaning Service"
                   fill
                   className="object-cover"
